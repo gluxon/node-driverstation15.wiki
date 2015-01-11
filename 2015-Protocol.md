@@ -1,9 +1,10 @@
 The new 2015 Driver Station protocol is still UDP based, but packets are much smaller. More than just 2 types of packets exist now.
 
-## Tested Conditions
+## Tested Conditions on 1/10/15
 - Windows 8.1
 - Team 178
 - Timezone EST, no Daylight Savings
+- No joysticks or custom HID
 
 ## Client to roboRIO
 
@@ -24,6 +25,7 @@ The new 2015 Driver Station protocol is still UDP based, but packets are much sm
  - `10` during normal conditions
  - `14` during *Reboot Robot Code* and until next roboRIO response
  - `18` during *Reboot roboRIO* and until next roboRIO response
+- 6: Unknown. `00` with tested conditions.
 
 ### Connected Packet
 Appears to be sent twice after the first roboRIO response and after a roboRIO reboot finished packet.  
