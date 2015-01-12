@@ -62,6 +62,12 @@ One of the expanded packets will replace this one when their period or appropria
 **Length**: 24 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-8: Information from general packet
+- 9: Unknown. `0f` with tested conditions.
+- 10: Unknown. `0e` with tested conditions.
+- 11-21: Unknown. All `00` with tested conditions.
+- 22: Unknown. `01` with tested conditions.
+- 23: Unknown. `00` with tested conditions.
+- 24: Unknown. `80` with tested conditions.
 
 ### 43 byte Expanded Packet
 This packet is sent 0.1s (5 packets) after the 24 byte expanded packet  
