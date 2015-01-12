@@ -1,8 +1,15 @@
-The new 2015 Driver Station protocol is still UDP based, but packets are much smaller. More than just 2 types of packets exist now.
+Similarities:
+- UDP based
+
+Differences
+- Packets are much smaller. ~10 bytes on average compared to 1024.
+- More than just 2 packets exist now. There are at least 4 packets that extend information.
+- No CRC32 checking
 
 ## Tested Conditions on 1/10/15
 - Windows 8.1
 - Team 178
+- Getting Started Example Robot Java Project
 - Timezone EST, no Daylight Savings
 - No joysticks or custom HID
 
@@ -11,7 +18,7 @@ The new 2015 Driver Station protocol is still UDP based, but packets are much sm
 ### General Packet
 **Sent every**: 0.02s (50 Hz)  
 **Sends to port**: 1110  
-**Length**: 6 bytes (Appears to be with Example Java Project)  
+**Length**: 6 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-2: Ping
 - 3: Unknown. `01` with tested conditions.
@@ -38,7 +45,7 @@ Appears to be sent twice after the first roboRIO response and after a roboRIO re
 
 ### General Packet
 **Sends to port**: 1150  
-**Length**: 8 bytes (Appears to be with Example Java Project)  
+**Length**: 8 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-2: Pong
 - 3: Unknown. `01` with tested conditions.
@@ -48,16 +55,29 @@ Appears to be sent twice after the first roboRIO response and after a roboRIO re
 - 7: YY in XX.YY for battery voltage in hex (ex: 38 of 10.38)
 - 8: Unknown. `00` with tested conditions.
 
-### Expanded Packet
-Every second (or every 50th packet), the roboRIO will send a larger packet with more information.  
+### 24 byte Expanded Packet
 **Sent every**: 1s (1 Hz)  
-**Length**: 43 bytes (Appears to be with Example Java Project)  
+**Length**: 24 bytes (Appears to be with tested conditions)  
+**Bytes**:
+- 1-8: Information from general packet
+
+### 43 byte Expanded Packet
+This packet is sent 0.1s (5 packets) after the 24 byte expanded packet  
+**Sent every**: 1s (1 Hz)  
+**Length**: 43 bytes (Appears to be with tested conditions)  
 **Bytes**
 - 1-8: Information from general packet
 
-### roboRIO Reboot Finished Packet
-Sent once after a reboot  
-**Length**: 18 bytes (Appears to be with Example Java Project)  
+### 18 byte Expanded Packet #1
+This packet is sent 0.1s (5 packets) after the 43 byte expanded packet  
+**Sent every**: 1s (1 Hz)  
+**Length**: 18 bytes (Appears to be with tested conditions)  
 **Bytes**:
-- 1-2: Pong
-- 3: Unknown. `01` with tested conditions.
+- 1-8: Information from general packet
+
+### 18 byte Expanded Packet #2
+This packet is sent 0.1s (5 packets) after the 18 byte expanded packet #1.  
+**Sent every**: 1s (1 Hz)  
+**Length**: 18 bytes (Appears to be with tested conditions)  
+**Bytes**:
+- 1-8: Information from general packet
