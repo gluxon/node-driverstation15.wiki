@@ -35,7 +35,7 @@ Differences
 - 6: Unknown. `00` with tested conditions.
 
 ### Connected Packet
-Appears to be sent twice after the first roboRIO response and after a roboRIO reboot finished packet.  
+Appears to be sent twice after the first roboRIO response and after a roboRIO reboot.
 **Length**: 27 bytes (Appears to be with Example Java Project)  
 **Bytes**:
 - 1-2: Ping
@@ -44,7 +44,9 @@ Appears to be sent twice after the first roboRIO response and after a roboRIO re
 ## roboRIO to Client
 
 ### General Packet
+One of the expanded packets will replace this one when their period or appropriate time comes.  
 **Sends to port**: 1150  
+**Sent every**: 0.02s (50 Hz). 
 **Length**: 8 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-2: Pong
@@ -74,6 +76,9 @@ This packet is sent 0.1s (5 packets) after the 43 byte expanded packet
 **Length**: 18 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-8: Information from general packet
+- 9: Unknown `09` with tested conditions.
+- 10: Unknown. `04` with tested conditions.
+- 11-14: Unknown. `00000000` with tested conditions.
 
 ### 18 byte Expanded Packet #2
 This packet is sent 0.1s (5 packets) after the 18 byte expanded packet #1.  
@@ -81,3 +86,6 @@ This packet is sent 0.1s (5 packets) after the 18 byte expanded packet #1.
 **Length**: 18 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-8: Information from general packet
+- 9: Unknown `09` with tested conditions.
+- 10: Unknown. `06` with tested conditions.
+- 11-14: Unknown. `00000000` with tested conditions.
