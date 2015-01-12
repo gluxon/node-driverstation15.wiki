@@ -32,7 +32,13 @@ Differences
  - `10` during normal conditions
  - `14` during *Reboot Robot Code* and until next roboRIO response
  - `18` during *Reboot roboRIO* and until next roboRIO response
-- 6: Unknown. `00` with tested conditions.
+- 6: Alliance and position
+ - `00` for red 1
+ - `01` for red 2 
+ - `02` for red 3
+ - `03` for blue 1
+ - `04` for blue 2
+ - `05` for blue 3
 
 ### Connected Packet
 Appears to be sent twice after the first roboRIO response and after a roboRIO reboot.
