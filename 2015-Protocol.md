@@ -79,6 +79,9 @@ This packet is sent 0.1s (5 packets) after the 43 byte expanded packet
 - 9: Unknown `09` with tested conditions.
 - 10: Unknown. `04` with tested conditions.
 - 11-14: Unknown. `00000000` with tested conditions.
+- 15: Unknown. `10` with tested conditions.
+- 16: Unknown. `39` with tested conditions.
+- 17-18: Unknown. `0000` with tested conditions.
 
 ### 18 byte Expanded Packet #2
 This packet is sent 0.1s (5 packets) after the 18 byte expanded packet #1.  
@@ -89,3 +92,7 @@ This packet is sent 0.1s (5 packets) after the 18 byte expanded packet #1.
 - 9: Unknown `09` with tested conditions.
 - 10: Unknown. `06` with tested conditions.
 - 11-14: Unknown. `00000000` with tested conditions.
+- 15: Unknown. `04` with tested conditions.
+- 16: Unknown. `19` with tested conditions.
+- 17: Unknown. `10` with tested conditions.
+- 18: Unknown. `00` with tested conditions.
