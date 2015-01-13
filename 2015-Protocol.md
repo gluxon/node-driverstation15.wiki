@@ -47,6 +47,12 @@ Appears to be sent twice after the first roboRIO response and after a roboRIO re
 - 1-2: Ping
 - 14-27: timezone in ASCII (`EST5EDT` during testing)
 
+### General Packet (with 1 joystick)
+**Sent every**: 0.02s (50 Hz)  
+**Length**: 24 bytes (Appears to be with tested conditions)  
+**Bytes**:
+- 1-6: Information from general packet
+
 ## roboRIO to Client
 
 ### General Packet
