@@ -67,6 +67,7 @@ One of the expanded packets will replace this one when their period or appropria
 - 5: Unknown. `31` and occasionally `30` with tested conditions. 
 - 6: XX in XX.YY for battery voltage in hex (ex: 10 of 10.38)
 - 7: YY in XX.YY for battery voltage in hex (ex: 38 of 10.38)
+ - Note: lopsided98 has noticed that this value may be larger than 100 on occasion, which means the information here for this value may not be correct.
 - 8: Unknown. `00` with tested conditions.
 
 ### 24 byte Expanded Packet
