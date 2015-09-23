@@ -40,6 +40,18 @@ Differences
  - `04` for blue 2
  - `05` for blue 3
 
+The rest of the packet is composed of Joystick structures, these are dynamically sized so they cannot be assigned to specific bytes.  The rest of the packet consists of N Joystick structures, where N is the number of joysticks registered with your DriverStation.  A single Joystick structure has the following fields.
+
+- Joystick
+ - Size of this Joystick structure, excluding this byte
+ - Section Header: Joystick : always 0x0c
+ - Number of axis'
+  - Axis values, one byte per axis
+ - Number of buttons
+  - Button states, one bit per button, one byte per 8 buttons.  Total byte count is (button_count/8 + (button_count%8 == 0)?0:1)
+ - Number of POV controls
+  - Current angle of each POV control, range 0-360 or -1 when inactive.  Two bytes per control.
+
 ### Connected Packet
 Appears to be sent twice after the first roboRIO response and after a roboRIO reboot.
 **Length**: 27 bytes (Appears to be with Example Java Project)  
