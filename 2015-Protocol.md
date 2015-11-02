@@ -21,15 +21,17 @@ Differences
 **Length**: 6 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-2: Ping
-- 3: Unknown. `01` with tested conditions.
+- 3: Protocol Version (`01`)
 - 4: Control byte
  - `00` when Driver Stations starts. Probably means disabled.
  - `04` during TeleOperated.
  - `06` during Autonomous.
  - `05` during Test.
  - `80` during Emergency Stop
-- 5: Unknown
+- 5: Request Byte
  - `10` during normal conditions
+ - `11` to request version
+ - `12` to request usage data
  - `14` during *Reboot Robot Code* and until next roboRIO response
  - `18` during *Reboot roboRIO* and until next roboRIO response
 - 6: Alliance and position
@@ -74,13 +76,21 @@ One of the expanded packets will replace this one when their period or appropria
 **Length**: 8 bytes (Appears to be with tested conditions)  
 **Bytes**:
 - 1-2: Pong
-- 3: Unknown. `01` with tested conditions.
+- 3: Protocol Version (`01`)
 - 4: Echo/confirmation of control byte.
-- 5: Unknown. `31` and occasionally `30` with tested conditions. 
+- 5: User program status. 
+ - `(status & 0x01) != 0`: Disabled? 
+ - `(status & 0x02) != 0`: Teleoperated?
+ - `(status & 0x04) != 0`: Autonomous?
+ - `(status & 0x08) != 0`: Test?
+ - `(status & 0x10) != 0`: roboRIO?
+ - `(status & 0x20) != 0`: User code present?
 - 6: XX in XX.YY for battery voltage in hex (ex: 10 of 10.38)
 - 7: YY in XX.YY for battery voltage in hex (ex: 38 of 10.38)
  - Note: lopsided98 has noticed that this value may be larger than 100 on occasion, which means the information here for this value may not be correct.
-- 8: Unknown. `00` with tested conditions.
+- 8: Request byte.
+ - `00`: Nothing
+ - `01`: The robot is requesting the current time and date
 
 ### 24 byte Expanded Packet
 **Sent every**: 1s (1 Hz)  
