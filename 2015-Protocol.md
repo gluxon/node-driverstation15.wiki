@@ -50,7 +50,15 @@ The rest of the packet is composed of Joystick structures, these are dynamically
  - Number of axis'
   - Axis values, one byte per axis
  - Number of buttons
-  - Button states, one bit per button, one byte per 8 buttons.  Total byte count is (button_count/8 + (button_count%8 == 0)?0:1)
+  - Button states, each button is represented as `2^button`. The states is the sum of all the calculated values of the buttons:
+      - If a button is **not pressed**, its value will be **0**
+      - Button **0** is represented as **1** (`2^0 = 1`)
+      - Button **1** is represented as **2** (`2^1 = 2`)
+      - Button **2** is represented as **4** (`2^2 = 4`)
+      - Button **9** is represented as **512** (`2^9 = 512`)
+      - If buttons **0** and **1** are pressed, we must send **3** (`1 + 2 = 3`)
+      - If buttons **4** and **5** are pressed, we must send **48** (`2^4 + 2^5 = 16 + 32 = 48`)
+
  - Number of POV controls
   - Current angle of each POV control, range 0-360 or -1 when inactive.  Two bytes per control.
 
